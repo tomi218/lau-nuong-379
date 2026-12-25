@@ -1,36 +1,16 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lẩu Nướng 379 — Website Giới Thiệu Món Ăn & Quản Lý Ảnh
 
-## Getting Started
+Website chính thức cho nhà hàng **Lẩu Nướng 379** (Thôn Đông Kinh, Xã Bắc Đông Hưng, Hưng Yên).
 
-First, run the development server:
+## Tính năng
+- **Trang khách hàng (`/`)**: Hero banner, thực đơn lọc theo danh mục (Nướng Bơ & Than Hoa, Lẩu & Hải Sản, Combo & Cỗ Bàn, Đồ Uống), thư viện ảnh thực tế có phóng to, bản đồ Google Maps và nút gọi đặt bàn (`0389 247 121`).
+- **Trang quản trị (`/admin`)**: Đăng nhập bằng mã PIN (mặc định `379379`), thêm/sửa/xóa món ăn, bật/tắt trạng thái còn món, **tải ảnh trực tiếp từ điện thoại/máy tính** (tự động nén ảnh nhẹ).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Kích hoạt lưu ảnh Cloud miễn phí với Supabase (3 bước)
+1. Tạo 1 project miễn phí tại https://supabase.com.
+2. Vào **SQL Editor** → dán toàn bộ nội dung file `supabase/schema.sql` rồi bấm **Run**.
+3. Copy `Project URL` và `anon public key` (trong *Project Settings → API*) dán vào Environment Variables trên Vercel:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `NEXT_PUBLIC_ADMIN_PIN` (đổi mã PIN riêng của bạn)
+4. Redeploy là mọi ảnh bạn tải lên ở `/admin` sẽ lưu thật trên Cloud và hiển thị cho mọi khách hàng ngay lập tức!
